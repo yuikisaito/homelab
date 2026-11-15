@@ -3,6 +3,7 @@ kind: PersistentVolume
 metadata:
   name: pds-data-pv
 spec:
+  storageClassName: ""
   capacity:
     storage: 50Gi
   accessModes:
@@ -18,6 +19,7 @@ metadata:
   name: pds-data-pvc
   namespace: bluesky-pds
 spec:
+  storageClassName: ""
   accessModes:
     - ReadWriteOnce
   resources:
