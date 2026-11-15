@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pds-data-pv
+spec:
+  capacity:
+    storage: 50Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  hostPath:
+    path: /pds
+    type: Directory
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: pds-data-pvc
+  namespace: bluesky-pds
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 50Gi
+  volumeName: pds-data-pv
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pds
+  namespace: bluesky-pds
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: pds
+  template:
+    metadata:
+      labels:
+        app: pds
+    spec:
+      containers:
+        - name: pds
+          image: ghcr.io/bluesky-social/pds:latest
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: pds-secret
+          volumeMounts:
+            - name: pds-data
+              mountPath: /pds
+      volumes:
+        - name: pds-data
+          persistentVolumeClaim:
+            claimName: pds-data-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pds
+  namespace: bluesky-pds
+spec:
+  selector:
+    app: pds
+  ports:
+    - name: http
+      port: 3000
+      targetPort: 3000
