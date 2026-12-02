@@ -1,4 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>yuikisaito/renovate-config"]
+  "extends": ["github>yuikisaito/renovate-config"],
+  "argocd": {
+    "ignorePaths": [
+      ".github/**",
+      "**/node_modules/**",
+      "**/bower_components/**"
+    ],
+    "managerFilePatterns": [
+      "**/*.{yml,yaml}"
+    ]
+  }
 }
