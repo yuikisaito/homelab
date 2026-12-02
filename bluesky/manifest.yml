@@ -47,7 +47,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: pds
-          image: ghcr.io/bluesky-social/pds:latest
+          image: ghcr.io/bluesky-social/pds:0.4.600
           ports:
             - containerPort: 3000
           envFrom:
