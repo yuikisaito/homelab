@@ -72,8 +72,8 @@ spec:
               value: "192.168.10.0/24"
             - name: TS_EXTRA_ARGS
               value: "--advertise-exit-node"
-            - name: IPTABLES_MODE
-              value: "nft"
+            - name: TS_DEBUG_FIREWALL_MODE
+              value: "nftables"
           securityContext:
             capabilities:
               add:
