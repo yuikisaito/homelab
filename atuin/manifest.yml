@@ -54,6 +54,7 @@ metadata:
   labels:
     io.kompose.service: atuin
   name: atuin
+  namespace: atuin
 spec:
   type: NodePort
   ports:
@@ -69,6 +70,7 @@ metadata:
   labels:
     io.kompose.service: atuin-claim0
   name: atuin-claim0
+  namespace: atuin
 spec:
   accessModes:
     - ReadWriteOnce
