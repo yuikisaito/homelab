@@ -59,3 +59,84 @@ spec:
     - name: http
       port: 8787
       targetPort: http
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chrome-devtools-mcp
+  namespace: kitesurf
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chrome-devtools-mcp
+  template:
+    metadata:
+      labels:
+        app: chrome-devtools-mcp
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: chrome-devtools-mcp
+          image: supercorp/supergateway:4.4.0
+          args:
+            - --stdio
+            - npx -y chrome-devtools-mcp@1.15.0 --wsEndpoint ws://kitesurf.kitesurf.svc.cluster.local:8787/devtools/browser --no-usage-statistics
+            - --outputTransport
+            - streamableHttp
+            - --stateful
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --healthEndpoint
+            - /ready
+            - --healthCheck
+            - server
+          env:
+            - name: CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS
+              value: "1"
+            - name: CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS
+              value: "1"
+            - name: SUPERGATEWAY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: chrome-devtools-mcp-secret
+                  key: api-key
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8000
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 15
+            failureThreshold: 6
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chrome-devtools-mcp
+  namespace: kitesurf
+spec:
+  selector:
+    app: chrome-devtools-mcp
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
