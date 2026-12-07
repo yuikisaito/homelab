@@ -73,7 +73,7 @@ spec:
             - name: TS_EXTRA_ARGS
               value: "--advertise-exit-node"
             - name: TS_DEBUG_FIREWALL_MODE
-              value: "nftables"
+              value: "iptables"
           securityContext:
             capabilities:
               add:
