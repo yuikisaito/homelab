@@ -31,11 +31,11 @@ spec:
             - name: BUN_INSTALL
               value: /tmp/.bun
           command:
-            - bunx
-            - --bun
+            - npx
+            - -y
             - supergateway
             - --stdio
-            - "bunx --bun chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
+            - "npx -y chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
             - --outputTransport
             - streamableHttp
             - --stateful
