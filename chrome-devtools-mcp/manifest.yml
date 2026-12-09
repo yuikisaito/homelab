@@ -49,26 +49,26 @@ spec:
             - name: http
               containerPort: 8000
               protocol: TCP
-              startupProbe:
-                tcpSocket:
-                  port: 8000
-                periodSeconds: 5
-                failureThreshold: 12
-              readinessProbe:
-                tcpSocket:
-                  port: 8000
-                periodSeconds: 10
-              livenessProbe:
-                tcpSocket:
-                  port: 8000
-                periodSeconds: 20
-              resources:
-                requests:
-                  cpu: 100m
-                  memory: 256Mi
-                limits:
-                  cpu: 1000m
-                  memory: 1.5Gi
+          startupProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 12
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1.5Gi
 ---
 apiVersion: v1
 kind: Service
