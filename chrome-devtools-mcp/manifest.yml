@@ -24,7 +24,7 @@ spec:
     spec:
       containers:
         - name: supergateway
-          image: oven/bun:1.4.5-slim
+          image: node:26.14.0-slim
           env:
             - name: HOME
               value: /tmp
