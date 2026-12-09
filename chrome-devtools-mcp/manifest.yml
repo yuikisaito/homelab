@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: chrome-devtools-mcp
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chrome-devtools-mcp
+  namespace: chrome-devtools-mcp
+  labels:
+    app: chrome-devtools-mcp
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: chrome-devtools-mcp
+  template:
+    metadata:
+      labels:
+        app: chrome-devtools-mcp
+    spec:
+      containers:
+        - name: supergateway
+          image: node:26-slim
+          env:
+            - name: NPM_CONFIG_CACHE
+              value: /tmp/.npm
+          command:
+            - npx
+            - -y
+            - supergateway
+            - --stdio
+            - "npx -y chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
+            - --outputTransport
+            - streamableHttp
+            - --stateful
+            - --port
+            - "8000"
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          readinessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: chrome-devtools-mcp
+  namespace: chrome-devtools-mcp
+  labels:
+    app: chrome-devtools-mcp
+spec:
+  type: ClusterIP
+  selector:
+    app: chrome-devtools-mcp
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      protocol: TCP
