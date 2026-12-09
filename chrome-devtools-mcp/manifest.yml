@@ -26,10 +26,14 @@ spec:
         - name: supergateway
           image: node:26.14.0-slim
           env:
-            - name: HOME
-              value: /tmp
-            - name: BUN_INSTALL
-              value: /tmp/.bun
+            - name: NPM_CONFIG_CACHE
+              value: /tmp/.npm
+            - name: NPM_CONFIG_PREFIX
+              value: /tmp/.npm-global
+            - name: PATH
+              value: /tmp/.npm-global/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: NODE_OPTIONS
+              value: --max-old-space-size=1024
           command:
             - npx
             - -y
