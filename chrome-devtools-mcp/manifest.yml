@@ -24,16 +24,18 @@ spec:
     spec:
       containers:
         - name: supergateway
-          image: node:26-slim
+          image: oven/bun:1.4.5-slim
           env:
-            - name: NPM_CONFIG_CACHE
-              value: /tmp/.npm
+            - name: HOME
+              value: /tmp
+            - name: BUN_INSTALL
+              value: /tmp/.bun
           command:
-            - npx
-            - -y
+            - bunx
+            - --bun
             - supergateway
             - --stdio
-            - "npx -y chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
+            - "bunx --bun chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
             - --outputTransport
             - streamableHttp
             - --stateful
