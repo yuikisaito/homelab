@@ -33,18 +33,17 @@ spec:
             - name: PATH
               value: /tmp/.npm-global/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
             - name: NODE_OPTIONS
-              value: --max-old-space-size=1024
+              value: --max-old-space-size=512
           command:
-            - npx
-            - -y
-            - supergateway
-            - --stdio
-            - "npx -y chrome-devtools-mcp@latest --browserUrl http://100.107.60.98:9222"
-            - --outputTransport
-            - streamableHttp
-            - --stateful
-            - --port
-            - "8000"
+            - sh
+            - -c
+            - |
+              npm install -g supergateway chrome-devtools-mcp@latest && \
+              exec supergateway \
+                --stdio "chrome-devtools-mcp --browserUrl http://100.107.60.98:9222" \
+                --outputTransport streamableHttp \
+                --stateful \
+                --port 8000
           ports:
             - name: http
               containerPort: 8000
@@ -68,7 +67,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 1000m
-              memory: 1.5Gi
+              memory: 2Gi
 ---
 apiVersion: v1
 kind: Service
