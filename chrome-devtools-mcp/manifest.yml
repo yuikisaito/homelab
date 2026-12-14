@@ -25,7 +25,10 @@ spec:
       containers:
         - name: supergateway
           image: oven/bun:1.4.5-slim
+          stdin: true
           env:
+            - name: HOME
+              value: /tmp
             - name: BUN_INSTALL
               value: /tmp/.bun
             - name: PATH
