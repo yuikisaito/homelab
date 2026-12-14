@@ -33,6 +33,8 @@ spec:
               value: /tmp/.bun
             - name: PATH
               value: /tmp/.bun/bin:/usr/local/bun-node-fallback-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+            - name: BUN_OPTIONS
+              value: "--smol"
           command:
             - sh
             - -c
@@ -42,6 +44,7 @@ spec:
                 --stdio "chrome-devtools-mcp --browserUrl http://100.107.60.98:9222" \
                 --outputTransport streamableHttp \
                 --stateful \
+                --sessionTimeout 900000 \
                 --port 8000
           ports:
             - name: http
