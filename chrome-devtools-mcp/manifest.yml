@@ -37,7 +37,7 @@ spec:
           command:
             - sh
             - -c
-            - bunx @playwright/mcp --port 8000 --cdp-endpoint http://100.107.60.98:9222
+            - bunx @playwright/mcp --host 0.0.0.0 --port 8000 --cdp-endpoint http://100.107.60.98:9222
           ports:
             - name: http
               containerPort: 8000
