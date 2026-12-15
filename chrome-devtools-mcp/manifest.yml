@@ -25,7 +25,6 @@ spec:
       containers:
         - name: supergateway
           image: oven/bun:1.4.5-slim
-          stdin: true
           env:
             - name: HOME
               value: /tmp
@@ -38,14 +37,7 @@ spec:
           command:
             - sh
             - -c
-            - |
-              bun add -g supergateway chrome-devtools-mcp@latest && \
-              exec supergateway \
-                --stdio "chrome-devtools-mcp --browserUrl http://100.107.60.98:9222" \
-                --outputTransport streamableHttp \
-                --stateful \
-                --sessionTimeout 900000 \
-                --port 8000
+            - bunx playwright-mcp --port 8000 --cdp-endpoint http://100.107.60.98:9222
           ports:
             - name: http
               containerPort: 8000
@@ -69,7 +61,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 1000m
-              memory: 2.5Gi
+              memory: 1Gi
 ---
 apiVersion: v1
 kind: Service
