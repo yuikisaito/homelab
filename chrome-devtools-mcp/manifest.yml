@@ -23,7 +23,7 @@ spec:
         app: chrome-devtools-mcp
     spec:
       containers:
-        - name: supergateway
+        - name: playwright-mcp
           image: oven/bun:1.4.5-slim
           env:
             - name: HOME
