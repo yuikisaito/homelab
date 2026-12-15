@@ -1,26 +1,26 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: chrome
+  name: chrome-mcp
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: chrome
-  namespace: chrome
+  name: chrome-mcp
+  namespace: chrome-mcp
   labels:
-    app: chrome
+    app: chrome-mcp
 spec:
   replicas: 1
   strategy:
     type: Recreate
   selector:
     matchLabels:
-      app: chrome
+      app: chrome-mcp
   template:
     metadata:
       labels:
-        app: chrome
+        app: chrome-mcp
     spec:
       containers:
         - name: playwright-mcp
@@ -66,14 +66,14 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: chrome
-  namespace: chrome
+  name: chrome-mcp
+  namespace: chrome-mcp
   labels:
-    app: chrome
+    app: chrome-mcp
 spec:
   type: ClusterIP
   selector:
-    app: chrome
+    app: chrome-mcp
   ports:
     - name: http
       port: 8000
