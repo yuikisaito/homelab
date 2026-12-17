@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: peekaboo
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: peekaboo
+  namespace: peekaboo
+  labels:
+    app: peekaboo
+spec:
+  type: ClusterIP
+  ports:
+    - name: tcp
+      port: 3001
+      targetPort: 3001
+      protocol: TCP
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: peekaboo-1
+  namespace: peekaboo
+  labels:
+    kubernetes.io/service-name: peekaboo
+    app: peekaboo
+addressType: IPv4
+ports:
+  - name: tcp
+    protocol: TCP
+    port: 3001
+endpoints:
+  - addresses:
+      - 100.107.60.98
+    conditions:
+      ready: true
