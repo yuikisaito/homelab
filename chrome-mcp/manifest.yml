@@ -24,20 +24,16 @@ spec:
     spec:
       containers:
         - name: playwright-mcp
-          image: oven/bun:1.5.0-slim
-          env:
-            - name: HOME
-              value: /tmp
-            - name: BUN_INSTALL
-              value: /tmp/.bun
-            - name: PATH
-              value: /tmp/.bun/bin:/usr/local/bun-node-fallback-bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-            - name: BUN_OPTIONS
-              value: "--smol"
-          command:
-            - sh
-            - -c
-            - bunx @playwright/mcp --host 0.0.0.0 --port 8000 --allowed-hosts * --cdp-endpoint http://100.107.60.98:9222
+          image: mcr.microsoft.com/playwright/mcp:v0.0.88
+          args:
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8000"
+            - --allowed-hosts
+            - "*"
+            - --cdp-endpoint
+            - http://100.107.60.98:9222
           ports:
             - name: http
               containerPort: 8000
